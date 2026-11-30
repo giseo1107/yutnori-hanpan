@@ -95,7 +95,7 @@ render();
     // 브라우저 공유 시트가 있으면 열고, 없으면 글을 복사한다. 글 끝에 이 사이트 주소를 붙인다
     share: function (text) {
       var message = text + '\n\n설치 없이 바로 열려요 👉 ' + location.origin + location.pathname;
-      if (navigator.share) return navigator.share({ text: message }).then(function () { return 'shared'; }, function (e) { if (e && e.name === 'AbortError') return 'cancel'; throw e; });
+      if (navigator.share) return navigator.share({ text: message }).then(function () { return 'shared'; }, function (e) { if (e && e.name === 'AbortError') return 'cancel'; return navigator.clipboard.writeText(message).then(function () { return 'copied'; }); });
       return navigator.clipboard.writeText(message).then(function () { return 'copied'; });
     },
   };
